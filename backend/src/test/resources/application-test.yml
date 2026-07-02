@@ -1,0 +1,16 @@
+# Test-only overrides. The JWT secret below is a throwaway value for tests —
+# real secrets are injected via environment variables (see .env.example).
+app:
+  security:
+    jwt:
+      secret: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVm
+      access-token-ttl: 15m
+      refresh-token-ttl: 14d
+      issuer: horizon-api-test
+    cors-allowed-origin: http://localhost:3000
+    secure-cookies: false
+    login:
+      max-failed-attempts: 5
+      lockout-duration: 15m
+  webhooks:
+    tebex-secret: test-webhook-secret

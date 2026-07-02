@@ -1,0 +1,19 @@
+# ----------------------------------------------------------------------------
+# Example environment-specific overrides. Copy to application-local.yml
+# (gitignored) and fill in real values, or prefer plain environment variables
+# as listed in backend/.env.example.
+# ----------------------------------------------------------------------------
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/horizon
+    username: horizon
+    password: your-db-password-here
+
+app:
+  security:
+    jwt:
+      secret: base64-encoded-secret-generated-with-openssl-rand-base64-48
+    cors-allowed-origin: http://localhost:3000
+    secure-cookies: false
+  webhooks:
+    tebex-secret: your-tebex-webhook-secret

@@ -1,0 +1,50 @@
+# One-command local spin-up: docker compose up --build
+# Demo defaults only — override secrets via a .env file for anything shared.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: horizon
+      POSTGRES_USER: horizon
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-horizon-dev-only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U horizon -d horizon"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/horizon
+      DB_USERNAME: horizon
+      DB_PASSWORD: ${DB_PASSWORD:-horizon-dev-only}
+      # Demo-only key. Generate your own: openssl rand -base64 48
+      JWT_SECRET: ${JWT_SECRET:-ZGV2LW9ubHktZGVtby1zZWNyZXQtZG8tbm90LXVzZS1pbi1wcm9kdWN0aW9uLXBsZWFzZQ==}
+      FRONTEND_ORIGIN: http://localhost:3000
+      SECURE_COOKIES: "false"
+      TEBEX_WEBHOOK_SECRET: ${TEBEX_WEBHOOK_SECRET:-dev-only-webhook-secret}
+      # dev profile seeds demo_user / demo_staff accounts for the showcase
+      SPRING_PROFILES_ACTIVE: dev
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8080
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  db-data:

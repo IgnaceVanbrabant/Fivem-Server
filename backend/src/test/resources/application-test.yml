@@ -1,0 +1,5 @@
+app:
+  jwt:
+    signing-key: test-only-secret-key-with-more-than-sixty-four-characters-for-hmac-signing
+  cookies:
+    secure: false

@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# Example application configuration. The real values are supplied via
+# environment variables (see .env.example). This file documents the shape of
+# the config; copy relevant bits into application.yml overrides if desired.
+# ---------------------------------------------------------------------------
+spring:
+  datasource:
+    url: jdbc:postgresql://<host>:5432/<database>   # e.g. jdbc:postgresql://localhost:5432/fivem_rp
+    username: <db-username>
+    password: <db-password>
+  jpa:
+    hibernate:
+      ddl-auto: validate   # NEVER create/update in production — schema is via Flyway/schema.sql
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: <random-secret-at-least-32-bytes>
+    access-token-ttl-seconds: 900
+    refresh-token-ttl-seconds: 2592000
+  cors:
+    allowed-origins: https://your-frontend.example.com
+  security:
+    bcrypt-strength: 12
+    cookie-secure: true
+    seed-demo-data: false
+  tebex:
+    webhook-secret: <tebex-webhook-secret>

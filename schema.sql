@@ -115,7 +115,7 @@ CREATE TABLE store_items (
     name            VARCHAR(128) NOT NULL,
     description     TEXT,
     price_cents     BIGINT NOT NULL,
-    currency        CHAR(3) NOT NULL DEFAULT 'USD',
+    currency        VARCHAR(3) NOT NULL DEFAULT 'USD',
     image_url       VARCHAR(512),
     -- for subscriptions: billing period in days (NULL for one-off items)
     subscription_period_days INT,
@@ -142,7 +142,7 @@ CREATE TABLE orders (
     user_id         BIGINT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     status          VARCHAR(16) NOT NULL DEFAULT 'PENDING',
     total_cents     BIGINT NOT NULL,
-    currency        CHAR(3) NOT NULL DEFAULT 'USD',
+    currency        VARCHAR(3) NOT NULL DEFAULT 'USD',
     -- external reference for the mocked/stubbed Tebex payment
     payment_reference VARCHAR(128),
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),

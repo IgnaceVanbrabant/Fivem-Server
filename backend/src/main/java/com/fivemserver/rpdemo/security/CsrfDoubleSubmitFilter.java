@@ -75,9 +75,13 @@ public class CsrfDoubleSubmitFilter extends OncePerRequestFilter {
         random.nextBytes(buf);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(buf);
         // Not httpOnly on purpose: the SPA must read it to echo it in a header.
+        // Persisted (Max-Age) so it survives browser restarts alongside the
+        // long-lived refresh cookie, otherwise a returning user's first
+        // /auth/refresh would fail the double-submit check.
         StringBuilder cookie = new StringBuilder();
         cookie.append(CSRF_COOKIE).append('=').append(token)
-                .append("; Path=/; SameSite=Strict");
+                .append("; Path=/; SameSite=Strict")
+                .append("; Max-Age=").append(props.getJwt().getRefreshTokenTtlSeconds());
         if (props.getSecurity().isCookieSecure()) {
             cookie.append("; Secure");
         }

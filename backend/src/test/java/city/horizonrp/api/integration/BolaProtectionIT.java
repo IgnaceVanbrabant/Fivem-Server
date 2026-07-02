@@ -75,6 +75,14 @@ class BolaProtectionIT {
                 .andReturn();
         aliceTicketId = objectMapper.readTree(ticketResult.getResponse().getContentAsString()).get("id").asLong();
 
+        // Public catalog endpoints work end-to-end (regression: DTO mapping
+        // must not lazy-load past the transaction boundary).
+        mockMvc.perform(get("/api/store/items/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.categorySlug").value("vehicles"));
+        mockMvc.perform(get("/api/store/categories/vehicles/items"))
+                .andExpect(status().isOk());
+
         // Alice buys something (item 1 comes from the V2 seed migration).
         MvcResult orderResult = mockMvc.perform(post("/api/orders/checkout")
                         .header("Authorization", "Bearer " + aliceToken)

@@ -42,6 +42,7 @@ class AuthServiceTest {
     @Mock private RefreshTokenRepository refreshTokenRepository;
     @Mock private PasswordEncoder passwordEncoder;
     @Mock private JwtService jwtService;
+    @Mock private LoginProtectionService loginProtection;
 
     private AuthService authService;
 
@@ -52,7 +53,7 @@ class AuthServiceTest {
                 "http://localhost:3000", false,
                 new SecurityProperties.Login(5, Duration.ofMinutes(15)));
         authService = new AuthService(userRepository, roleRepository, refreshTokenRepository,
-                passwordEncoder, jwtService, props);
+                passwordEncoder, jwtService, props, loginProtection);
         lenient().when(jwtService.generateRefreshTokenValue()).thenReturn("raw-refresh");
         lenient().when(jwtService.hashRefreshToken(anyString())).thenAnswer(inv -> "hash:" + inv.getArgument(0));
         lenient().when(jwtService.issueAccessToken(any(Long.class), anyString(), any())).thenReturn("jwt");
@@ -111,15 +112,16 @@ class AuthServiceTest {
     }
 
     @Test
-    void login_locksAccount_afterMaxFailedAttempts() {
+    void login_recordsFailedAttempt_inItsOwnTransaction() {
         User u = user(1L, "victim", "$2a$12$hash");
-        u.setFailedLoginAttempts(4); // one attempt away from the limit of 5
         when(userRepository.findByUsernameIgnoreCase("victim")).thenReturn(Optional.of(u));
         when(passwordEncoder.matches("wrong", "$2a$12$hash")).thenReturn(false);
 
         assertThatThrownBy(() -> authService.login(new LoginRequest("victim", "wrong")))
                 .isInstanceOf(AuthenticationFailedException.class);
-        assertThat(u.getLockedUntil()).isAfter(Instant.now());
+        // Delegated to a REQUIRES_NEW service so the counter survives the
+        // rollback caused by the thrown exception.
+        verify(loginProtection).recordFailedAttempt(1L);
     }
 
     @Test
@@ -187,7 +189,7 @@ class AuthServiceTest {
 
         assertThatThrownBy(() -> authService.refresh("stolen"))
                 .isInstanceOf(InvalidRefreshTokenException.class);
-        verify(refreshTokenRepository).revokeAllForUser(eq(1L), any(Instant.class));
+        verify(loginProtection).revokeAllSessions(1L);
     }
 
     @Test

@@ -34,16 +34,19 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final SecurityProperties props;
+    private final LoginProtectionService loginProtection;
 
     public AuthService(UserRepository userRepository, RoleRepository roleRepository,
                        RefreshTokenRepository refreshTokenRepository, PasswordEncoder passwordEncoder,
-                       JwtService jwtService, SecurityProperties props) {
+                       JwtService jwtService, SecurityProperties props,
+                       LoginProtectionService loginProtection) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.refreshTokenRepository = refreshTokenRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.props = props;
+        this.loginProtection = loginProtection;
     }
 
     /** Result of a successful auth: JWT access token + raw refresh token (for the cookie). */
@@ -90,7 +93,8 @@ public class AuthService {
         }
 
         if (!user.isEnabled() || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
-            registerFailedAttempt(user, now);
+            // REQUIRES_NEW so the counter survives this transaction's rollback.
+            loginProtection.recordFailedAttempt(user.getId());
             throw new AuthenticationFailedException();
         }
 
@@ -116,7 +120,9 @@ public class AuthService {
             if (current.getReplacedById() != null) {
                 log.warn("Refresh token reuse detected for user id={} — revoking all sessions",
                         current.getUser().getId());
-                refreshTokenRepository.revokeAllForUser(current.getUser().getId(), now);
+                // REQUIRES_NEW so the revocation survives this transaction's
+                // rollback when we throw below.
+                loginProtection.revokeAllSessions(current.getUser().getId());
             }
             throw new InvalidRefreshTokenException();
         }
@@ -143,16 +149,6 @@ public class AuthService {
 
     public long refreshTokenTtlSeconds() {
         return props.jwt().refreshTokenTtl().toSeconds();
-    }
-
-    private void registerFailedAttempt(User user, Instant now) {
-        int attempts = user.getFailedLoginAttempts() + 1;
-        user.setFailedLoginAttempts(attempts);
-        if (attempts >= props.login().maxFailedAttempts()) {
-            user.setLockedUntil(now.plus(props.login().lockoutDuration()));
-            user.setFailedLoginAttempts(0);
-            log.warn("Account locked after repeated failed logins: userId={}", user.getId());
-        }
     }
 
     private AuthResult issueTokens(User user) {

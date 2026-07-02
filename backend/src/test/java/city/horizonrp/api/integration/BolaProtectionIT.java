@@ -7,7 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import city.horizonrp.api.repository.SupportTicketRepository;
+import city.horizonrp.api.repository.SupportMessageRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeAll;
@@ -54,7 +54,7 @@ class BolaProtectionIT {
 
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
-    @Autowired private SupportTicketRepository ticketRepository;
+    @Autowired private SupportMessageRepository messageRepository;
 
     private String aliceToken;
     private String bobToken;
@@ -127,7 +127,7 @@ class BolaProtectionIT {
                 .andExpect(status().isNotFound());
 
         // And the DB really has no message from Bob in Alice's ticket.
-        var messages = ticketRepository.findById(aliceTicketId).orElseThrow().getMessages();
+        var messages = messageRepository.findByTicketIdOrderByCreatedAtAsc(aliceTicketId);
         org.assertj.core.api.Assertions.assertThat(messages)
                 .noneMatch(m -> m.getBody().equals("injected message"));
     }

@@ -1,0 +1,22 @@
+# Environment / secrets — never commit real values
+.env
+.env.local
+.env.*.local
+backend/src/main/resources/application-local.yml
+
+# Java / Maven
+backend/target/
+*.class
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/
+
+# OS / editor
+.DS_Store
+*.log

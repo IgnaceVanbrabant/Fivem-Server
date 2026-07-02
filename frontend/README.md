@@ -86,7 +86,7 @@ Prerequisites: PostgreSQL running and the backend started with the `dev` profile
 docker compose up -d db
 (cd backend && SPRING_PROFILES_ACTIVE=dev DB_URL=jdbc:postgresql://localhost:5432/horizon \
   DB_USERNAME=horizon DB_PASSWORD=horizon-dev-only \
-  JWT_SECRET=$(openssl rand -base64 48) TEBEX_WEBHOOK_SECRET=dev mvn spring-boot:run)
+  JWT_SECRET=$(openssl rand -base64 48) TEBEX_WEBHOOK_SECRET=dev ./mvnw spring-boot:run)
 
 # in another terminal
 cd frontend

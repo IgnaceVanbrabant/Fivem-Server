@@ -34,7 +34,7 @@ copy it to `application-local.yml` (gitignored).
 
 ```bash
 export $(grep -v '^#' .env | xargs)   # or set the variables another way
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 With the `dev` profile (`SPRING_PROFILES_ACTIVE=dev`) two demo accounts are seeded:
@@ -51,13 +51,13 @@ The schema is **hand-authored SQL** owned by Flyway — Hibernate is locked to
   (`cp src/main/resources/db/migration/V1__baseline_schema.sql ../schema.sql`).
 - `V2__seed_store_catalog.sql` — demo store catalog.
 - New changes = new `V<N>__description.sql` files. Flyway applies pending migrations at
-  startup; to run them manually: `mvn flyway:migrate -Dflyway.url=... -Dflyway.user=...`.
+  startup; to run them manually: `./mvnw flyway:migrate -Dflyway.url=... -Dflyway.user=...`.
 
 ## Tests
 
 ```bash
-mvn test     # unit tests + MockMvc controller tests (no Docker needed)
-mvn verify   # + Testcontainers integration tests (REQUIRES a running Docker daemon)
+./mvnw test     # unit tests + MockMvc controller tests (no Docker needed)
+./mvnw verify   # + Testcontainers integration tests (REQUIRES a running Docker daemon)
 ```
 
 Integration tests (`*IT.java`, run by failsafe) start a throwaway `postgres:16-alpine`

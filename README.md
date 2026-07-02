@@ -73,7 +73,7 @@ demo accounts:
 ### Option B — run each piece yourself
 
 1. Start PostgreSQL and create a database (or `docker compose up db`).
-2. Backend: copy `backend/.env.example` → configure env vars → `mvn spring-boot:run`
+2. Backend: copy `backend/.env.example` → configure env vars → `./mvnw spring-boot:run`
    (details in [`backend/README.md`](backend/README.md)).
 3. Frontend: copy `frontend/.env.example` → `.env.local` → `npm install && npm run dev`
    (details in [`frontend/README.md`](frontend/README.md)).
@@ -82,8 +82,8 @@ demo accounts:
 
 | What | Where | Command |
 |------|-------|---------|
-| Backend unit + controller tests | `backend/` | `mvn test` |
-| Backend integration tests (Testcontainers, **needs Docker**) | `backend/` | `mvn verify` |
+| Backend unit + controller tests | `backend/` | `./mvnw test` |
+| Backend integration tests (Testcontainers, **needs Docker**) | `backend/` | `./mvnw verify` |
 | Frontend unit tests (Jest + RTL) | `frontend/` | `npm test` |
 | Frontend lint | `frontend/` | `npm run lint` |
 | E2E (Playwright, needs db + backend running) | `frontend/` | `npm run e2e` |
@@ -151,9 +151,9 @@ first-class requirement, not an afterthought.
 
 ### Dependency scanning
 
-CI runs `npm audit` for the frontend. For the backend, add the OWASP dependency-check plugin
-(`mvn org.owasp:dependency-check-maven:check`) or enable GitHub Dependabot — recommended as a
-required CI step in a production deployment.
+CI runs `npm audit` for the frontend and an advisory OWASP dependency-check scan for the
+backend (`./mvnw org.owasp:dependency-check-maven:check`). For production, make the backend
+scan a required (blocking) CI step or enable GitHub Dependabot.
 
 ## Deployment notes
 

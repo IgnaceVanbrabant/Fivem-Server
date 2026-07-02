@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import type { UserSelf } from "@/lib/types";
 
 type AuthContextValue = {
@@ -13,14 +13,16 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [accessToken, setAccessToken] = useState<string | null>(null);
-  const [user, setUser] = useState<UserSelf | null>(null);
-
-  useEffect(() => {
-    setAccessToken(window.localStorage.getItem("redwood_access_token"));
+  const [accessToken, setAccessToken] = useState<string | null>(() =>
+    typeof window === "undefined" ? null : window.localStorage.getItem("redwood_access_token"),
+  );
+  const [user, setUser] = useState<UserSelf | null>(() => {
+    if (typeof window === "undefined") {
+      return null;
+    }
     const rawUser = window.localStorage.getItem("redwood_user");
-    setUser(rawUser ? (JSON.parse(rawUser) as UserSelf) : null);
-  }, []);
+    return rawUser ? (JSON.parse(rawUser) as UserSelf) : null;
+  });
 
   const value = useMemo<AuthContextValue>(
     () => ({

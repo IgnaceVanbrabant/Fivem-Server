@@ -22,10 +22,10 @@ export function TicketThread({ ticket }: { ticket: TicketDetail }) {
         <li
           key={message.id}
           className={cn(
-            "max-w-[85%] rounded-lg border p-4",
+            "max-w-[85%] rounded-xl border p-4 shadow-[0_4px_16px_rgba(0,0,0,0.25)]",
             message.fromStaff
-              ? "border-primary/40 bg-primary/5"
-              : "ml-auto border-border bg-card",
+              ? "rounded-bl-sm border-primary/40 bg-gradient-to-br from-primary/10 to-primary/5"
+              : "ml-auto rounded-br-sm border-border bg-card",
           )}
           data-testid="ticket-message"
         >

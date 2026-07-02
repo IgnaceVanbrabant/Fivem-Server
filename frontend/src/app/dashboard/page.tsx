@@ -159,9 +159,22 @@ export default function DashboardPage() {
   return (
     <RequireAuth>
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Welcome back{user ? `, ${user.username}` : ""}
-        </h1>
+        <div className="flex items-center gap-4">
+          <span
+            aria-hidden
+            className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-xl font-black text-black shadow-[0_0_24px_rgba(245,158,11,0.35)]"
+          >
+            {user?.username[0]?.toUpperCase() ?? "?"}
+          </span>
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+              Citizen dashboard
+            </p>
+            <h1 className="text-3xl font-black tracking-tight">
+              Welcome back{user ? `, ${user.username}` : ""}
+            </h1>
+          </div>
+        </div>
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
             <OrdersCard />

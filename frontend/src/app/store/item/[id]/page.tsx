@@ -80,8 +80,8 @@ export default function StoreItemPage() {
         / <span className="text-foreground">{data.name}</span>
       </nav>
 
-      <div className="grid gap-8 md:grid-cols-2">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted">
+      <div className="grid gap-10 md:grid-cols-2">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted shadow-[0_16px_48px_rgba(0,0,0,0.45)]">
           {data.imageUrl && (
             <Image
               src={data.imageUrl}
@@ -92,30 +92,35 @@ export default function StoreItemPage() {
               priority
             />
           )}
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+          />
         </div>
 
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-3xl font-bold tracking-tight">{data.name}</h1>
+            <h1 className="text-3xl font-black tracking-tight md:text-4xl">{data.name}</h1>
             <Badge variant="secondary">{data.itemType}</Badge>
           </div>
-          <p className="mt-4 text-muted-foreground">{data.description}</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{data.description}</p>
 
-          <p className="mt-6 text-3xl font-bold text-primary">
-            {formatPrice(data.priceCents)}
-            {data.billingPeriodDays && (
-              <span className="text-base font-normal text-muted-foreground">
-                {" "}
-                / {data.billingPeriodDays} days
-              </span>
-            )}
-          </p>
-
-          {data.itemType === "SUBSCRIPTION" && (
-            <p className="mt-2 text-sm text-muted-foreground">
-              Queue priority and cosmetic perks only — no gameplay advantages.
+          <div className="mt-6 rounded-lg border border-primary/25 bg-primary/5 px-5 py-4">
+            <p className="text-3xl font-black text-primary">
+              {formatPrice(data.priceCents)}
+              {data.billingPeriodDays && (
+                <span className="text-base font-normal text-muted-foreground">
+                  {" "}
+                  / {data.billingPeriodDays} days
+                </span>
+              )}
             </p>
-          )}
+            {data.itemType === "SUBSCRIPTION" && (
+              <p className="mt-1 text-sm text-muted-foreground">
+                Queue priority and cosmetic perks only — no gameplay advantages.
+              </p>
+            )}
+          </div>
 
           {order ? (
             <Alert variant="success" className="mt-6" data-testid="purchase-success">

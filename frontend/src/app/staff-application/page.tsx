@@ -51,22 +51,22 @@ export default function StaffApplicationPage() {
               <div className="space-y-1.5">
                 <Label htmlFor="characterName">Main character name</Label>
                 <Input id="characterName" name="characterName" aria-invalid={!!errors.characterName} />
-                {errors.characterName && <p className="text-sm text-red-400">{errors.characterName}</p>}
+                {errors.characterName && <p className="type-small text-danger">{errors.characterName}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="age">Age</Label>
                 <Input id="age" name="age" type="number" min={16} max={99} aria-invalid={!!errors.age} />
-                {errors.age && <p className="text-sm text-red-400">{errors.age}</p>}
+                {errors.age && <p className="type-small text-danger">{errors.age}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="experience">Previous moderation experience</Label>
                 <Textarea id="experience" name="experience" aria-invalid={!!errors.experience} />
-                {errors.experience && <p className="text-sm text-red-400">{errors.experience}</p>}
+                {errors.experience && <p className="type-small text-danger">{errors.experience}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="motivation">Why do you want to join the team?</Label>
                 <Textarea id="motivation" name="motivation" aria-invalid={!!errors.motivation} />
-                {errors.motivation && <p className="text-sm text-red-400">{errors.motivation}</p>}
+                {errors.motivation && <p className="type-small text-danger">{errors.motivation}</p>}
               </div>
               <Button type="submit">Submit application</Button>
             </form>

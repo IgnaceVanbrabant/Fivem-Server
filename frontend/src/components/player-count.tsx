@@ -35,7 +35,7 @@ export function PlayerCount() {
     <span className="inline-flex items-center gap-2 text-sm" aria-live="polite">
       <span
         aria-hidden
-        className={`inline-block h-2 w-2 rounded-full ${data.online ? "bg-emerald-500" : "bg-red-500"}`}
+        className={`inline-block h-2 w-2 rounded-full ${data.online ? "bg-success-strong" : "bg-danger-strong"}`}
       />
       <strong>{data.players}</strong>
       <span className="text-muted-foreground">/ {data.maxPlayers} players in the city</span>

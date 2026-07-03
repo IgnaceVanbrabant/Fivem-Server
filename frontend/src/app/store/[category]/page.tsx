@@ -33,8 +33,12 @@ export default function StoreCategoryPage() {
         / <span className="text-foreground">{current?.name ?? category}</span>
       </nav>
 
-      <h1 className="mt-2 text-3xl font-bold tracking-tight">{current?.name ?? "Category"}</h1>
-      {current?.description && <p className="mt-2 text-muted-foreground">{current.description}</p>}
+      <h1 className="mt-2 text-4xl font-black tracking-tight">{current?.name ?? "Category"}</h1>
+      {current?.description && (
+        <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
+          {current.description}
+        </p>
+      )}
 
       {items.isError && (
         <Alert variant="destructive" className="mt-8">

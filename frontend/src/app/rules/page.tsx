@@ -48,18 +48,25 @@ const sections = [
 export default function RulesPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Server Rules</h1>
-      <p className="mt-2 text-muted-foreground">
+      <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        Keep the city serious
+      </p>
+      <h1 className="mt-2 text-4xl font-black tracking-tight">Server Rules</h1>
+      <p className="mt-3 leading-relaxed text-muted-foreground">
         Breaking these rules can lead to warnings, temporary bans, or permanent removal, at staff
         discretion.
       </p>
-      <div className="mt-8 space-y-8">
+      <div className="mt-10 space-y-6">
         {sections.map((s) => (
-          <section key={s.title} aria-labelledby={s.title}>
+          <section
+            key={s.title}
+            aria-labelledby={s.title}
+            className="rounded-lg border border-border bg-card p-6"
+          >
             <h2 id={s.title} className="text-xl font-semibold text-primary">
               {s.title}
             </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-relaxed text-foreground/90">
+            <ul className="mt-4 list-disc space-y-2.5 pl-6 text-sm leading-relaxed text-foreground/90 marker:text-primary/60">
               {s.rules.map((r) => (
                 <li key={r}>{r}</li>
               ))}

@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 /*
- * Horizon RP design tokens — dark, neon-tinted theme in the style of
- * shadcn/ui token naming so components read familiarly.
+ * Horizon RP design tokens — dark "night city" theme with amber neon accent,
+ * shadcn/ui-style token naming so components read familiarly.
  */
 :root {
-  --background: #0b0d12;
-  --foreground: #e7e9ee;
-  --card: #12151d;
-  --card-foreground: #e7e9ee;
-  --muted: #1a1e29;
-  --muted-foreground: #99a1b3;
+  --background: #08090d;
+  --foreground: #ecedf1;
+  --card: #0f1117;
+  --card-foreground: #ecedf1;
+  --muted: #171a23;
+  --muted-foreground: #9aa1b4;
   --primary: #f59e0b; /* amber — city lights */
   --primary-foreground: #17120a;
-  --secondary: #232838;
-  --secondary-foreground: #e7e9ee;
+  --secondary: #1d2130;
+  --secondary-foreground: #ecedf1;
   --accent: #38bdf8;
   --accent-foreground: #06232f;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #262c3b;
+  --border: #232837;
   --input: #262c3b;
   --ring: #f59e0b;
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -56,8 +56,108 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+  color: #fff;
+}
+
 /* Keyboard-focus visibility for accessibility */
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* Slim, unobtrusive scrollbar that matches the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable visual effects                                             */
+/* ------------------------------------------------------------------ */
+
+/* Amber gradient headline text */
+.text-gradient {
+  background: linear-gradient(100deg, #fbbf24 0%, #f59e0b 45%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft amber glow, used on primary CTAs and hero accents */
+.glow-primary {
+  box-shadow:
+    0 0 24px rgba(245, 158, 11, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Card that lights up on hover */
+.card-hover {
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.card-hover:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Frosted-glass panel (hero pills, stat cards) */
+.glass {
+  background: rgba(15, 17, 23, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Entrance animation for hero content */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 600ms ease-out both;
+}
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+  .card-hover,
+  .card-hover:hover {
+    transform: none;
+  }
+}
+
+/* Live indicator pulse */
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.animate-ping-soft {
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }

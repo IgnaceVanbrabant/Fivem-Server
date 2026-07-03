@@ -139,8 +139,11 @@ export default function SupportPage() {
   return (
     <RequireAuth>
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <h1 className="text-3xl font-bold tracking-tight">Support</h1>
-        <p className="mt-2 text-muted-foreground">
+        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          We&apos;ve got your back
+        </p>
+        <h1 className="mt-2 text-3xl font-black tracking-tight">Support</h1>
+        <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
           Chat with the staff team about refunds, reports, or anything else.
         </p>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">

@@ -149,4 +149,53 @@ test.describe.serial("citizen journey", () => {
     await login(page, citizen.username, citizen.password);
     await expect(page.getByTestId("header-username")).toHaveText(citizen.username);
   });
+
+  test("another user cannot open someone else's ticket by editing the URL", async ({ page }) => {
+    // Find the citizen's ticket URL (as its owner).
+    await login(page, citizen.username, citizen.password);
+    await page.goto("/support");
+    await page.getByTestId("ticket-row").filter({ hasText: ticketSubject }).click();
+    await expect(page.getByTestId("ticket-title")).toHaveText(ticketSubject);
+    const ticketUrl = new URL(page.url()).pathname; // e.g. /support/42
+    const ticketId = ticketUrl.split("/").pop();
+    await logout(page);
+
+    // A different, freshly registered user hand-types that same URL.
+    const attacker = {
+      username: `e2e_attacker_${runId}`,
+      email: `e2e_attacker_${runId}@example.com`,
+      password: "E2eTestPassword1!",
+    };
+    await page.goto("/register");
+    await page.getByLabel(/^username$/i).fill(attacker.username);
+    await page.getByLabel(/^email$/i).fill(attacker.email);
+    await page.getByLabel(/^password$/i).fill(attacker.password);
+    await page.getByLabel(/confirm password/i).fill(attacker.password);
+    await page.getByRole("button", { name: /create account/i }).click();
+    await expect(page).toHaveURL(/\/dashboard/);
+
+    await page.goto(ticketUrl);
+    // The UI must show an access error — never the other user's thread.
+    await expect(page.getByText(/does not exist or you do not have access/i)).toBeVisible();
+    await expect(page.getByTestId("ticket-title")).toHaveCount(0);
+    await expect(page.getByText(ticketSubject)).toHaveCount(0);
+
+    // And the API itself (with the attacker's own valid token) returns 404,
+    // proving the protection is server-side, not just a hidden page.
+    const status = await page.evaluate(
+      async ({ apiBase, id }) => {
+        const refresh = await fetch(`${apiBase}/api/auth/refresh`, {
+          method: "POST",
+          credentials: "include",
+        });
+        const { accessToken } = await refresh.json();
+        const res = await fetch(`${apiBase}/api/tickets/${id}`, {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        return res.status;
+      },
+      { apiBase: API_BASE, id: ticketId },
+    );
+    expect(status).toBe(404);
+  });
 });

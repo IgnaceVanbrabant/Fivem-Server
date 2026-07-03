@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   apiFetch,
   apiLogin,
@@ -35,6 +36,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserSelf | null>(null);
   const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
 
   // Bootstrap: if the browser holds a valid refresh cookie, restore the
   // session silently on first load.
@@ -58,24 +60,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    setSessionExpiredHandler(() => setUser(null));
+    setSessionExpiredHandler(() => {
+      setUser(null);
+      queryClient.clear();
+    });
     return () => setSessionExpiredHandler(null);
-  }, []);
+  }, [queryClient]);
 
-  const login = useCallback(async (usernameOrEmail: string, password: string) => {
-    const res = await apiLogin(usernameOrEmail, password);
-    setUser(res.user);
-  }, []);
+  const login = useCallback(
+    async (usernameOrEmail: string, password: string) => {
+      const res = await apiLogin(usernameOrEmail, password);
+      // Drop anything cached under the previous identity so one account can
+      // never see another account's data through the client-side cache.
+      queryClient.clear();
+      setUser(res.user);
+    },
+    [queryClient],
+  );
 
-  const register = useCallback(async (username: string, email: string, password: string) => {
-    const res = await apiRegister(username, email, password);
-    setUser(res.user);
-  }, []);
+  const register = useCallback(
+    async (username: string, email: string, password: string) => {
+      const res = await apiRegister(username, email, password);
+      queryClient.clear();
+      setUser(res.user);
+    },
+    [queryClient],
+  );
 
   const logout = useCallback(async () => {
-    await apiLogout();
-    setUser(null);
-  }, []);
+    try {
+      await apiLogout();
+    } finally {
+      // Even if the network call fails, the local session and every cached
+      // query (tickets, orders, profile) must be wiped for the next user.
+      setUser(null);
+      queryClient.clear();
+    }
+  }, [queryClient]);
 
   const refreshUser = useCallback(async () => {
     const me = await apiFetch<UserSelf>("/api/users/me");

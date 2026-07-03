@@ -8,12 +8,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-b from-amber-400 to-amber-500 text-primary-foreground shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:from-amber-300 hover:to-amber-500 hover:shadow-[0_0_28px_rgba(245,158,11,0.4)]",
+          "bg-gradient-to-b from-brand-400 to-brand-500 text-primary-foreground shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:from-brand-300 hover:to-brand-500 hover:shadow-[0_0_28px_rgba(245,158,11,0.4)]",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline:
           "border border-border bg-transparent hover:border-primary/50 hover:bg-secondary/60",
         ghost: "hover:bg-secondary/60",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        destructive: "bg-danger-strong text-white hover:bg-danger-strong/90",
       },
       size: {
         default: "h-10 px-4 py-2",

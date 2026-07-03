@@ -55,7 +55,7 @@ export function LoginForm() {
           aria-describedby={errors.usernameOrEmail ? "usernameOrEmail-error" : undefined}
         />
         {errors.usernameOrEmail && (
-          <p id="usernameOrEmail-error" className="text-sm text-red-400">
+          <p id="usernameOrEmail-error" className="type-small text-danger">
             {errors.usernameOrEmail}
           </p>
         )}
@@ -72,7 +72,7 @@ export function LoginForm() {
           aria-describedby={errors.password ? "password-error" : undefined}
         />
         {errors.password && (
-          <p id="password-error" className="text-sm text-red-400">
+          <p id="password-error" className="type-small text-danger">
             {errors.password}
           </p>
         )}

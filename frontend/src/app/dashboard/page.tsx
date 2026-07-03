@@ -80,7 +80,7 @@ function ProfileCard() {
               placeholder="license:abcd1234"
               aria-invalid={!!errors.fivemId}
             />
-            {errors.fivemId && <p className="text-sm text-red-400">{errors.fivemId}</p>}
+            {errors.fivemId && <p className="type-small text-danger">{errors.fivemId}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="discordId">Discord ID</Label>
@@ -91,7 +91,7 @@ function ProfileCard() {
               placeholder="username or snowflake"
               aria-invalid={!!errors.discordId}
             />
-            {errors.discordId && <p className="text-sm text-red-400">{errors.discordId}</p>}
+            {errors.discordId && <p className="type-small text-danger">{errors.discordId}</p>}
           </div>
           <Button type="submit" disabled={saving}>
             {saving ? "Saving…" : "Save"}
@@ -167,7 +167,7 @@ export default function DashboardPage() {
             {user?.username[0]?.toUpperCase() ?? "?"}
           </span>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+            <p className="eyebrow">
               Citizen dashboard
             </p>
             <h1 className="text-3xl font-black tracking-tight">

@@ -16,7 +16,7 @@ const staffTeam = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
-      <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">Our lore</p>
+      <p className="eyebrow">Our lore</p>
       <h1 className="mt-2 text-4xl font-black tracking-tight">The story of Horizon City</h1>
 
       <div className="prose-invert mt-6 space-y-4 text-foreground/90">

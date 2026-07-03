@@ -13,8 +13,10 @@ import city.horizonrp.api.repository.StoreItemRepository;
 import city.horizonrp.api.repository.SupportTicketRepository;
 import city.horizonrp.api.repository.UserRepository;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -188,11 +190,25 @@ public class DemoDataSeeder {
 
             // --- Support tickets in every state --------------------------
             // demo_user owns the first two so the logged-in demo has threads.
+            // Also ensure every citizen has at least one ticket containing
+            // back-and-forth chat so staff tooling always has realistic data.
             int ticketCount = 0;
+            Set<Long> citizensWithTickets = new HashSet<>();
             for (int i = 0; i < TICKETS.length; i++) {
                 User owner = i < 2 ? demoUser : citizens.get((i - 2) % citizens.size());
                 User staff = staffTeam.get(random.nextInt(staffTeam.size()));
                 seedTicket(tickets, TICKETS[i], owner, staff);
+                if (!owner.getId().equals(demoUser.getId())) {
+                    citizensWithTickets.add(owner.getId());
+                }
+                ticketCount++;
+            }
+            for (User citizen : citizens) {
+                if (citizensWithTickets.contains(citizen.getId())) {
+                    continue;
+                }
+                User staff = staffTeam.get(random.nextInt(staffTeam.size()));
+                seedTicket(tickets, fallbackTicketFor(citizen.getUsername()), citizen, staff);
                 ticketCount++;
             }
 
@@ -256,5 +272,18 @@ public class DemoDataSeeder {
             ticket.addMessage(message);
         }
         tickets.save(ticket);
+    }
+
+    private static TicketSeed fallbackTicketFor(String username) {
+        return new TicketSeed(
+                "Follow-up help request from " + username,
+                SupportTicket.Status.PENDING,
+                new String[][] {
+                        { "u", "Quick follow-up from " + username
+                                + ": my dashboard data looks stale after relog. Can someone verify cache sync?" },
+                        { "s", "Thanks for reporting this. We refreshed your account cache and can confirm your latest data "
+                                + "is now visible." },
+                }
+        );
     }
 }

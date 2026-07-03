@@ -65,7 +65,7 @@ function NewTicketForm() {
               aria-invalid={!!errors.subject}
               data-testid="ticket-subject"
             />
-            {errors.subject && <p className="text-sm text-red-400">{errors.subject}</p>}
+            {errors.subject && <p className="type-small text-danger">{errors.subject}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="message">Message</Label>
@@ -76,7 +76,7 @@ function NewTicketForm() {
               aria-invalid={!!errors.message}
               data-testid="ticket-message-input"
             />
-            {errors.message && <p className="text-sm text-red-400">{errors.message}</p>}
+            {errors.message && <p className="type-small text-danger">{errors.message}</p>}
           </div>
           <Button type="submit" disabled={create.isPending} data-testid="ticket-submit">
             {create.isPending ? "Creating…" : "Create ticket"}
@@ -139,7 +139,7 @@ export default function SupportPage() {
   return (
     <RequireAuth>
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <p className="eyebrow">
           We&apos;ve got your back
         </p>
         <h1 className="mt-2 text-3xl font-black tracking-tight">Support</h1>

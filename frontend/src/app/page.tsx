@@ -134,8 +134,8 @@ export default function HomePage() {
           </div>
           <div className="glass animate-fade-up animation-delay-300 flex items-center gap-3 rounded-full px-4 py-2">
             <span aria-hidden className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping-soft absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <span className="animate-ping-soft absolute inline-flex h-full w-full rounded-full bg-success" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success-strong" />
             </span>
             <PlayerCount />
           </div>
@@ -144,7 +144,7 @@ export default function HomePage() {
 
       {/* Features */}
       <section className="mx-auto max-w-6xl px-4 py-20" aria-labelledby="features-heading">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+        <p className="eyebrow">
           Life in Horizon
         </p>
         <h2 id="features-heading" className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
@@ -169,7 +169,7 @@ export default function HomePage() {
 
       {/* Screenshots */}
       <section className="mx-auto max-w-6xl px-4 pb-20" aria-labelledby="screens-heading">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">Gallery</p>
+        <p className="eyebrow">Gallery</p>
         <h2 id="screens-heading" className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
           Life in the city
         </h2>
@@ -200,7 +200,7 @@ export default function HomePage() {
       {/* How to join */}
       <section className="border-y border-border bg-[#0a0c11]" aria-labelledby="join-heading">
         <div className="mx-auto max-w-6xl px-4 py-20">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+          <p className="eyebrow">
             Getting in
           </p>
           <h2 id="join-heading" className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">

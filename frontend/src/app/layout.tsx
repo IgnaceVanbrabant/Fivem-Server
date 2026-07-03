@@ -1,27 +1,48 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/lib/providers";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const displayFont = Space_Grotesk({
+  variable: "--font-display-src",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bodyFont = IBM_Plex_Sans({
+  variable: "--font-body-src",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+});
+
+const monoFont = JetBrains_Mono({
+  variable: "--font-mono-src",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
+  // Fictional demo domain — swap for the real origin at deployment.
+  metadataBase: new URL("https://horizonrp.example.com"),
   title: {
     default: "HorizonRP — Serious FiveM Roleplay",
     template: "%s | HorizonRP",
   },
   description:
-    "HorizonRP is a fictional serious-roleplay FiveM community. Portfolio/demo website — no real payments.",
+    "A serious-roleplay FiveM community with a player-driven economy, custom scripts and a staff team that actually answers tickets. Fictional portfolio demo — no real payments.",
+  openGraph: {
+    type: "website",
+    siteName: "HorizonRP",
+    title: "HorizonRP — Serious FiveM Roleplay",
+    description:
+      "A serious-roleplay FiveM community with a player-driven economy, custom scripts and responsive staff.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HorizonRP — Serious FiveM Roleplay",
+    description:
+      "A serious-roleplay FiveM community with a player-driven economy, custom scripts and responsive staff.",
+  },
 };
 
 export default function RootLayout({
@@ -30,7 +51,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
+    >
       <body className="flex min-h-screen flex-col">
         <Providers>
           <SiteHeader />

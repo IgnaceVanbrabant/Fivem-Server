@@ -48,7 +48,7 @@ const sections = [
 export default function RulesPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+      <p className="eyebrow">
         Keep the city serious
       </p>
       <h1 className="mt-2 text-4xl font-black tracking-tight">Server Rules</h1>

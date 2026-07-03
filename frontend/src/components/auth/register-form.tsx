@@ -63,7 +63,7 @@ export function RegisterForm() {
         aria-describedby={errors[name] ? `${name}-error` : undefined}
       />
       {errors[name] && (
-        <p id={`${name}-error`} className="text-sm text-red-400">
+        <p id={`${name}-error`} className="type-small text-danger">
           {errors[name]}
         </p>
       )}
